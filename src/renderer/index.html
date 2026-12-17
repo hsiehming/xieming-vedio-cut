@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: file:; media-src 'self' file: blob:; font-src 'self'; connect-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>谢明自制裁影工具</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="i-scissors" viewBox="0 0 24 24">
+      <circle cx="6" cy="6" r="3"></circle>
+      <circle cx="6" cy="18" r="3"></circle>
+      <path d="M8.2 8.2 20 20M8.2 15.8 20 4M12 12l2.4-2.4"></path>
+    </symbol>
+    <symbol id="i-film" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+      <path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"></path>
+    </symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24">
+      <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v8A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"></path>
+    </symbol>
+    <symbol id="i-file-plus" viewBox="0 0 24 24">
+      <path d="M14 3H6.5A2.5 2.5 0 0 0 4 5.5v13A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V9z"></path>
+      <path d="M14 3v6h6M12 12v6M9 15h6"></path>
+    </symbol>
+    <symbol id="i-folder-plus" viewBox="0 0 24 24">
+      <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v8A2.5 2.5 0 0 1 18.5 20h-13A2.5 2.5 0 0 1 3 17.5z"></path>
+      <path d="M12 12v5M9.5 14.5h5"></path>
+    </symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M4 7h16M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7M6.5 7l.8 12.2A1.8 1.8 0 0 0 9.1 21h5.8a1.8 1.8 0 0 0 1.8-1.8L17.5 7"></path>
+      <path d="M10 11v6M14 11v6"></path>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="M8 5.5v13a1 1 0 0 0 1.53.85l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z" fill="currentColor" stroke="none"></path>
+    </symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24">
+      <rect x="6.5" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"></rect>
+      <rect x="13.5" y="5" width="4" height="14" rx="1" fill="currentColor" stroke="none"></rect>
+    </symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24">
+      <path d="M4 9.5h4l5-4v13l-5-4H4z"></path>
+      <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"></path>
+    </symbol>
+    <symbol id="i-volume-off" viewBox="0 0 24 24">
+      <path d="M4 9.5h4l5-4v13l-5-4H4z"></path>
+      <path d="M16 9l5 6M21 9l-5 6"></path>
+    </symbol>
+    <symbol id="i-fullscreen" viewBox="0 0 24 24">
+      <path d="M8 3H4a1 1 0 0 0-1 1v4M16 3h4a1 1 0 0 1 1 1v4M8 21H4a1 1 0 0 1-1-1v-4M16 21h4a1 1 0 0 0 1-1v-4"></path>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24">
+      <path d="M12 3 4.5 6v5.5c0 4.5 3.2 7.8 7.5 9.5 4.3-1.7 7.5-5 7.5-9.5V6z"></path>
+      <path d="m9 12 2 2 4-4"></path>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m5 12.5 4.5 4.5L19 6.5"></path>
+    </symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24">
+      <path d="M10.3 4.4 2.8 17.5A2 2 0 0 0 4.5 20h15a2 2 0 0 0 1.7-2.5L13.7 4.4a2 2 0 0 0-3.4 0z"></path>
+      <path d="M12 9v4M12 17h.01"></path>
+    </symbol>
+    <symbol id="i-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M12 11v5M12 8h.01"></path>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M12 7v5l3 2"></path>
+    </symbol>
+    <symbol id="i-hdd" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
+      <path d="M7 10h10M7 14h3"></path>
+    </symbol>
+    <symbol id="i-video" viewBox="0 0 24 24">
+      <rect x="3" y="6" width="13" height="12" rx="2.5"></rect>
+      <path d="m16 10 5-3v10l-5-3"></path>
+    </symbol>
+    <symbol id="i-music" viewBox="0 0 24 24">
+      <path d="M9 18V5l10-2v13"></path>
+      <circle cx="6.5" cy="18" r="2.5"></circle>
+      <circle cx="16.5" cy="16" r="2.5"></circle>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24">
+      <path d="M5 12h14M14 7l5 5-5 5"></path>
+    </symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24">
+      <path d="m14.5 5.5 4 4M4 20l1-5L16.5 3.5a2.1 2.1 0 0 1 3 0l1 1a2.1 2.1 0 0 1 0 3L8 19l-4 1z"></path>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"></path>
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <path d="M12 3l1.6 5.4L19 10l-5.4 1.6L12 17l-1.6-5.4L5 10l5.4-1.6z"></path>
+      <path d="M19 15.5 19.7 18l2.3.8-2.3.7-.7 2.5-.8-2.5-2.2-.7 2.2-.8z"></path>
+    </symbol>
+    <symbol id="i-split" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="7" height="14" rx="2"></rect>
+      <rect x="14" y="5" width="7" height="14" rx="2"></rect>
+      <path d="M10 8.5h4M10 15.5h4M12 3v3M12 18v3"></path>
+    </symbol>
+    <symbol id="i-merge" viewBox="0 0 24 24">
+      <rect x="3" y="4" width="7" height="6" rx="1.5"></rect>
+      <rect x="3" y="14" width="7" height="6" rx="1.5"></rect>
+      <path d="M10 7h4M10 17h4M14 7v10M14 12h4"></path>
+      <rect x="18" y="8.5" width="3.5" height="7" rx="1.2"></rect>
+    </symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24">
+      <path d="M12 19V5M7 10l5-5 5 5"></path>
+    </symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24">
+      <path d="M12 5v14M7 14l5 5 5-5"></path>
+    </symbol>
+    <symbol id="i-window-min" viewBox="0 0 12 12">
+      <path d="M2 6h8"></path>
+    </symbol>
+    <symbol id="i-window-max" viewBox="0 0 12 12">
+      <rect x="2.2" y="2.2" width="7.6" height="7.6" rx="1"></rect>
+    </symbol>
+    <symbol id="i-window-restore" viewBox="0 0 12 12">
+      <path d="M4 4V3a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H8"></path>
+      <rect x="2" y="4" width="6" height="6" rx="1"></rect>
+    </symbol>
+    <symbol id="i-window-close" viewBox="0 0 12 12">
+      <path d="m2.5 2.5 7 7M9.5 2.5l-7 7"></path>
+    </symbol>
+  </svg>
+
+  <div class="app-frame">
+    <header class="titlebar" id="titlebar">
+      <div class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24"><use href="#i-scissors"></use></svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-name">谢明自制裁影工具</div>
+          <div class="brand-sub">VIDEO CUT</div>
+        </div>
+      </div>
+      <div class="titlebar-rule"></div>
+      <nav class="topnav" aria-label="功能导航">
+        <button type="button" class="topnav-btn is-active" data-page="single">
+          <svg viewBox="0 0 24 24"><use href="#i-scissors"></use></svg>
+          <span>单段裁切</span>
+        </button>
+        <button type="button" class="topnav-btn" data-page="segment">
+          <svg viewBox="0 0 24 24"><use href="#i-split"></use></svg>
+          <span>分段裁切</span>
+        </button>
+        <button type="button" class="topnav-btn" data-page="batch">
+          <svg viewBox="0 0 24 24"><use href="#i-film"></use></svg>
+          <span>批量处理</span>
+        </button>
+        <button type="button" class="topnav-btn" data-page="merge">
+          <svg viewBox="0 0 24 24"><use href="#i-merge"></use></svg>
+          <span>视频合并</span>
+        </button>
+      </nav>
+      <div class="titlebar-grow"></div>
+      <div class="engine-badge" id="engineBadge">
+        <span class="engine-dot"></span>
+        <span id="engineText">FFmpeg 就绪</span>
+      </div>
+      <div class="window-controls">
+        <button type="button" class="window-btn" id="winMin" title="最小化">
+          <svg viewBox="0 0 12 12"><use href="#i-window-min"></use></svg>
+        </button>
+        <button type="button" class="window-btn" id="winMax" title="最大化">
+          <svg viewBox="0 0 12 12"><use id="winMaxIcon" href="#i-window-max"></use></svg>
+        </button>
+        <button type="button" class="window-btn close" id="winClose" title="关闭">
+          <svg viewBox="0 0 12 12"><use href="#i-window-close"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="page is-active" id="pageSingle">
+        <div class="workspace">
+          <div class="editor-column">
+            <section class="video-card" id="videoCard">
+              <div class="video-shell" id="videoShell">
+                <video id="previewVideo" playsinline preload="metadata"></video>
+                <div class="video-empty" id="videoEmpty">
+                  <div class="empty-art">
+                    <svg viewBox="0 0 24 24"><use href="#i-film"></use></svg>
+                    <span class="empty-art-glow"></span>
+                  </div>
+                  <h1 id="videoEmptyTitle">打开一个视频，开始精准裁切</h1>
+                  <p id="videoEmptyDesc">拖动时间轴添加多个删除片段，一键导出，并保留原始码率与音频参数</p>
+                  <button type="button" class="primary-btn empty-open-btn" id="emptyOpenBtn">
+                    <svg viewBox="0 0 24 24"><use href="#i-folder"></use></svg>
+                    选择视频文件
+                    <kbd>Ctrl O</kbd>
+                  </button>
+                  <div class="format-line">支持 MP4 · MOV · MKV · AVI · WEBM 等常见格式</div>
+                </div>
+                <div class="video-loading is-hidden" id="videoLoading">
+                  <div class="spinner"></div>
+                  <span id="videoLoadingText">正在读取视频…</span>
+                </div>
+                <div class="video-error is-hidden" id="videoPreviewError">
+                  <div class="video-error-icon"><svg viewBox="0 0 24 24"><use href="#i-alert"></use></svg></div>
+                  <div class="video-error-copy">
+                    <strong>当前格式无法在预览器中直接播放</strong>
+                    <p>仍可通过时间轴和下方时间输入框选择区间，或生成一份兼容预览。</p>
+                    <div class="video-error-actions">
+                      <button type="button" class="preview-make-btn" id="makePreviewBtn">
+                        <svg viewBox="0 0 24 24"><use href="#i-spark"></use></svg>
+                        <span id="makePreviewLabel">生成兼容预览</span>
+                      </button>
+                      <button type="button" class="preview-cancel-btn is-hidden" id="cancelPreviewBtn">取消</button>
+                      <span class="preview-progress-text" id="previewProgressText"></span>
+                    </div>
+                    <div class="preview-progress-track is-hidden" id="previewProgressTrack">
+                      <div id="previewProgressBar"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="video-hud is-hidden" id="videoHud">
+                  <div class="video-file-chip" id="videoFileChip"></div>
+                  <div class="video-badge" id="videoQualityBadge"></div>
+                </div>
+                <button type="button" class="stage-fullscreen" id="stageFullscreenBtn" title="全屏预览">
+                  <svg viewBox="0 0 24 24"><use href="#i-fullscreen"></use></svg>
+                </button>
+              </div>
+              <div class="transport">
+                <button type="button" class="transport-btn seek-btn" id="skipBackBtn" title="后退 5 秒">
+                  <span>−5</span>
+                </button>
+                <button type="button" class="play-btn" id="playBtn" title="播放 / 暂停（空格）" disabled>
+                  <svg viewBox="0 0 24 24"><use id="playIcon" href="#i-play"></use></svg>
+                </button>
+                <button type="button" class="transport-btn seek-btn" id="skipForwardBtn" title="前进 5 秒">
+                  <span>+5</span>
+                </button>
+                <div class="transport-time">
+                  <span class="time-current" id="currentTime">00:00.00</span>
+                  <span class="time-slash">/</span>
+                  <span id="totalTime">00:00.00</span>
+                </div>
+                <div class="transport-grow"></div>
+                <label class="mini-switch" title="播放时自动跳过红色删除区间">
+                  <span id="skipToggleLabel">跳过删除段</span>
+                  <span class="switch">
+                    <input type="checkbox" id="skipRemoveToggle">
+                    <span class="switch-track"><span class="switch-thumb"></span></span>
+                  </span>
+                </label>
+                <button type="button" class="transport-btn volume-btn" id="volumeBtn" title="静音">
+                  <svg viewBox="0 0 24 24"><use id="volumeIcon" href="#i-volume"></use></svg>
+                </button>
+                <span class="preview-tag">画面预览</span>
+              </div>
+            </section>
+
+            <section class="timeline-card" id="timelineCard">
+              <div class="timeline-head">
+                <div class="timeline-title-wrap">
+                  <span class="eyebrow">TIMELINE</span>
+                  <span class="timeline-title">时间轴</span>
+                </div>
+                <div class="timeline-hint" id="timelineHint">
+                  <span class="hint-dot"></span>
+                  <span id="timelineHintText">拖动红色把手调整片段</span>
+                  <span>·</span>
+                  <kbd>Shift</kbd>
+                  <span>+ 拖动添加新片段</span>
+                </div>
+              </div>
+              <canvas id="timelineCanvas"></canvas>
+              <div class="timeline-scroll-row is-hidden" id="timelineScrollRow">
+                <button type="button" class="timeline-zoom-btn" id="timelineZoomOut" title="缩小时间轴（显示更长时间）">−</button>
+                <div class="timeline-scrollbar" id="timelineScrollbar">
+                  <div class="timeline-scroll-thumb" id="timelineScrollThumb"></div>
+                </div>
+                <button type="button" class="timeline-zoom-btn" id="timelineZoomIn" title="放大时间轴（显示更短时间）">+</button>
+                <span class="timeline-zoom-label" id="timelineZoomLabel">30:00</span>
+              </div>
+              <div class="timeline-foot">
+                <div class="selection-legend">
+                  <span class="legend-swatch"></span>
+                  <span id="selectionLegendLabel">删除区间</span>
+                  <strong id="timelineRangeLabel">未选择</strong>
+                </div>
+                <div class="timeline-actions">
+                  <button type="button" class="timeline-action" id="setStartBtn" disabled>
+                    <kbd>I</kbd> 起点设为画面
+                  </button>
+                  <button type="button" class="timeline-action" id="setEndBtn" disabled>
+                    <kbd>O</kbd> 终点设为画面
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="right-column">
+            <div class="right-scroll">
+            <section class="panel source-panel">
+              <div class="panel-head">
+                <div>
+                  <span class="eyebrow">SOURCE</span>
+                  <h2>源视频</h2>
+                </div>
+                <button type="button" class="ghost-btn" id="openVideoBtn">
+                  <svg viewBox="0 0 24 24"><use href="#i-folder"></use></svg>
+                  <span>选择视频</span>
+                </button>
+              </div>
+              <div class="source-empty" id="sourceEmpty">
+                <div class="source-empty-mark"><svg viewBox="0 0 24 24"><use href="#i-film"></use></svg></div>
+                <div>
+                  <strong>尚未选择素材</strong>
+                  <p>打开视频后，这里会显示时长、码率和音视频编码信息。</p>
+                </div>
+              </div>
+              <div class="source-details is-hidden" id="sourceDetails">
+                <div class="source-file-row">
+                  <div class="source-file-icon"><svg viewBox="0 0 24 24"><use href="#i-video"></use></svg></div>
+                  <div class="source-file-copy">
+                    <div class="source-name" id="sourceName">—</div>
+                    <div class="source-path" id="sourcePath">—</div>
+                  </div>
+                </div>
+                <div class="metric-grid">
+                  <div class="metric">
+                    <span class="metric-label">时长</span>
+                    <strong id="metaDuration">—</strong>
+                  </div>
+                  <div class="metric">
+                    <span class="metric-label">文件大小</span>
+                    <strong id="metaSize">—</strong>
+                  </div>
+                  <div class="metric">
+                    <span class="metric-label">画面尺寸</span>
+                    <strong id="metaResolution">—</strong>
+                  </div>
+                  <div class="metric">
+                    <span class="metric-label">帧率</span>
+                    <strong id="metaFps">—</strong>
+                  </div>
+                </div>
+                <div class="codec-line">
+                  <span class="codec-chip" id="metaVideoCodec">—</span>
+                  <span class="codec-chip" id="metaAudioCodec">—</span>
+                  <span class="codec-chip accent" id="metaBitrate">—</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel settings-panel" id="settingsPanel">
+              <div class="panel-head">
+                <div>
+                  <span class="eyebrow" id="settingsEyebrow">DELETE RANGE</span>
+                  <h2 id="settingsTitle">裁切设置</h2>
+                </div>
+                <span class="panel-badge danger" id="settingsBadge">多段删除</span>
+              </div>
+
+              <div class="segment-block">
+                <div class="segment-head">
+                  <span class="section-label" id="segmentSectionLabel">删除片段</span>
+                  <span class="segment-count" id="segmentCount">0 段</span>
+                </div>
+                <div class="segment-chips" id="segmentChips"></div>
+                <div class="segment-toolbar">
+                  <button type="button" class="segment-add-btn" id="addSegmentBtn" disabled>
+                    <svg viewBox="0 0 24 24"><use href="#i-plus"></use></svg>
+                    添加片段
+                  </button>
+                  <button type="button" class="segment-clear-btn" id="clearSegmentsBtn" disabled>清空</button>
+                </div>
+              </div>
+
+              <div class="range-fields">
+                <div class="field-block">
+                  <label for="rangeStartInput">片段起点</label>
+                  <div class="time-input-wrap">
+                    <input type="text" id="rangeStartInput" inputmode="decimal" value="0.00" autocomplete="off" spellcheck="false" disabled>
+                    <span>秒</span>
+                  </div>
+                  <div class="field-hint" id="rangeStartFormatted">00:00.00</div>
+                </div>
+                <div class="range-arrow"><svg viewBox="0 0 24 24"><use href="#i-arrow-right"></use></svg></div>
+                <div class="field-block">
+                  <label for="rangeEndInput">片段终点</label>
+                  <div class="time-input-wrap">
+                    <input type="text" id="rangeEndInput" inputmode="decimal" value="0.00" autocomplete="off" spellcheck="false" disabled>
+                    <span>秒</span>
+                  </div>
+                  <div class="field-hint" id="rangeEndFormatted">00:00.00</div>
+                </div>
+              </div>
+
+              <div class="range-quick">
+                <button type="button" id="markStartBtn" disabled><kbd>I</kbd> 当前画面设为起点</button>
+                <button type="button" id="markEndBtn" disabled><kbd>O</kbd> 当前画面设为终点</button>
+              </div>
+
+              <div class="range-summary" id="rangeSummary">
+                <div class="summary-row">
+                  <span class="summary-chip" id="summaryChip">将删除</span>
+                  <strong id="rangeDeleteText">—</strong>
+                </div>
+                <div class="summary-row secondary">
+                  <span id="summarySecondaryLabel">输出时长</span>
+                  <strong id="rangeRemainText">—</strong>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+
+              <label class="section-label" for="outputPath" id="outputPathLabel">输出文件</label>
+              <div class="path-field">
+                <input type="text" id="outputPath" readonly value="选择视频后自动生成" disabled>
+                <button type="button" id="changeOutputBtn" disabled>更改</button>
+              </div>
+              <div class="output-subhint is-hidden" id="outputSubhint">每个片段会独立保存为「源文件名_片段N.ext」</div>
+
+              <div class="preserve-card">
+                <div class="preserve-head">
+                  <span class="preserve-title">
+                    <svg viewBox="0 0 24 24"><use href="#i-shield"></use></svg>
+                    参数保持
+                  </span>
+                  <span class="author-tag">作者 xieming</span>
+                </div>
+                <div class="preserve-grid">
+                  <div><span>总比特率</span><strong id="keepTotal">—</strong></div>
+                  <div><span>视频速率</span><strong id="keepVideo">—</strong></div>
+                  <div><span>音频速率</span><strong id="keepAudio">—</strong></div>
+                  <div><span>音频采样</span><strong id="keepSample">—</strong></div>
+                </div>
+                <p id="preserveNote">按原片码率目标编码，分辨率、帧率及音频采样率保持一致。</p>
+              </div>
+
+            </section>
+
+            </div>
+
+            <div class="side-actions">
+
+              <div class="side-mode">
+                <div class="mode-tabs" id="modeTabs">
+                  <button type="button" class="mode-tab" data-mode="cpu">
+                    <strong>精确编码</strong>
+                    <small>CPU · 双遍</small>
+                  </button>
+                  <button type="button" class="mode-tab" data-mode="gpu" disabled>
+                    <strong>GPU 加速</strong>
+                    <small class="gpu-mode-hint">检测中…</small>
+                  </button>
+                  <button type="button" class="mode-tab" data-mode="copy">
+                    <strong>仅裁切</strong>
+                    <small>无重编码</small>
+                  </button>
+                </div>
+                <div class="mode-tip" id="modeTip">精确编码：按原片码率双遍编码，画质优先。</div>
+              </div>
+
+                <button type="button" class="primary-btn cut-btn" id="cutBtn" disabled>
+                  <svg viewBox="0 0 24 24"><use href="#i-scissors"></use></svg>
+                  <span id="cutBtnText">开始裁切</span>
+                </button>
+
+                <div class="cut-progress is-hidden" id="cutProgress">
+                  <div class="progress-meta">
+                    <span id="cutProgressText">正在编码…</span>
+                    <span id="cutProgressPct">0%</span>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill" id="cutProgressBar"></div></div>
+                  <button type="button" class="cancel-link" id="cancelCutBtn">取消任务</button>
+                </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="pageBatch">
+        <div class="batch-workspace">
+          <section class="panel batch-files-panel">
+            <div class="batch-head">
+              <div>
+                <span class="eyebrow">BATCH QUEUE</span>
+                <h1>批量裁切</h1>
+                <p>一次导入一批视频，统一删除片头或片尾固定秒数</p>
+              </div>
+              <div class="batch-toolbar">
+                <button type="button" class="ghost-btn" id="addBatchFilesBtn">
+                  <svg viewBox="0 0 24 24"><use href="#i-file-plus"></use></svg>
+                  <span>添加文件</span>
+                </button>
+                <button type="button" class="ghost-btn" id="addBatchFolderBtn">
+                  <svg viewBox="0 0 24 24"><use href="#i-folder-plus"></use></svg>
+                  <span>添加文件夹</span>
+                </button>
+                <button type="button" class="icon-btn" id="clearBatchBtn" title="清空列表" disabled>
+                  <svg viewBox="0 0 24 24"><use href="#i-trash"></use></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="batch-meta-row">
+              <div><strong id="batchCount">0</strong> 个视频</div>
+              <span class="meta-sep"></span>
+              <div>总时长 <strong id="batchTotalDuration">00:00</strong></div>
+              <span class="meta-sep"></span>
+              <div class="batch-ready-count" id="batchReadyText">等待添加素材</div>
+            </div>
+
+            <div class="batch-table">
+              <div class="batch-table-head">
+                <div>文件</div>
+                <div>时长</div>
+                <div>大小</div>
+                <div>状态</div>
+                <div></div>
+              </div>
+              <div class="batch-list" id="batchList">
+                <div class="batch-empty" id="batchEmpty">
+                  <div class="empty-art small">
+                    <svg viewBox="0 0 24 24"><use href="#i-film"></use></svg>
+                  </div>
+                  <h2>把需要处理的视频放进来</h2>
+                  <p>支持一次选择多个文件，也可以添加整个文件夹（包含子目录）</p>
+                  <div class="batch-empty-actions">
+                    <button type="button" class="primary-btn" id="batchEmptyFilesBtn">
+                      <svg viewBox="0 0 24 24"><use href="#i-file-plus"></use></svg>
+                      添加文件
+                    </button>
+                    <button type="button" class="ghost-btn" id="batchEmptyFolderBtn">
+                      <svg viewBox="0 0 24 24"><use href="#i-folder-plus"></use></svg>
+                      添加文件夹
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="batch-footer">
+              <div class="batch-progress-area">
+                <div class="progress-meta">
+                  <span id="batchStatusText">尚未开始</span>
+                  <span id="batchProgressPct"></span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="batchProgressBar"></div></div>
+              </div>
+              <button type="button" class="danger-outline-btn is-hidden" id="cancelBatchBtn">停止任务</button>
+              <button type="button" class="ghost-btn is-hidden" id="openBatchOutputBtn">
+                <svg viewBox="0 0 24 24"><use href="#i-folder"></use></svg>
+                打开输出文件夹
+              </button>
+            </div>
+          </section>
+
+          <aside class="batch-side">
+            <section class="panel batch-rules-panel">
+              <div class="panel-head">
+                <div>
+                  <span class="eyebrow">RULES</span>
+                  <h2>批量规则</h2>
+                </div>
+                <span class="panel-badge">固定秒数</span>
+              </div>
+
+              <div class="rule-grid">
+                <div class="rule-card" id="ruleFirstCard">
+                  <div class="rule-top">
+                    <span class="custom-check">
+                      <input type="checkbox" id="cutFirstToggle">
+                      <span class="check-box"><svg viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>
+                    </span>
+                    <span class="rule-title">裁切前</span>
+                    <span class="rule-tag">删除片头</span>
+                  </div>
+                  <div class="rule-input-wrap">
+                    <input type="number" id="cutFirstSeconds" min="0" step="0.1" value="3" disabled>
+                    <span>秒</span>
+                  </div>
+                </div>
+                <div class="rule-card" id="ruleLastCard">
+                  <div class="rule-top">
+                    <span class="custom-check">
+                      <input type="checkbox" id="cutLastToggle">
+                      <span class="check-box"><svg viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>
+                    </span>
+                    <span class="rule-title">裁切后</span>
+                    <span class="rule-tag">删除片尾</span>
+                  </div>
+                  <div class="rule-input-wrap">
+                    <input type="number" id="cutLastSeconds" min="0" step="0.1" value="3" disabled>
+                    <span>秒</span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="rule-hint">可同时勾选，先删除片头 X 秒、再删除片尾 Y 秒。输出文件名自动追加「_裁切」，不会覆盖原片。</p>
+
+              <div class="divider"></div>
+
+              <label class="section-label" for="batchOutputDir">输出文件夹</label>
+              <div class="path-field">
+                <input type="text" id="batchOutputDir" readonly value="" placeholder="默认：源文件夹\裁切输出">
+                <button type="button" id="chooseBatchOutputBtn">选择</button>
+              </div>
+
+              <label class="section-label mode-label">导出方式</label>
+              <div class="mode-tabs batch-mode-tabs" id="batchModeTabs">
+                <button type="button" class="mode-tab" data-mode="cpu">
+                  <strong>精确编码</strong>
+                  <small>CPU · 双遍</small>
+                </button>
+                <button type="button" class="mode-tab" data-mode="gpu" disabled>
+                  <strong>GPU 加速</strong>
+                  <small class="gpu-mode-hint">检测中…</small>
+                </button>
+                <button type="button" class="mode-tab" data-mode="copy">
+                  <strong>仅裁切</strong>
+                  <small>无重编码</small>
+                </button>
+              </div>
+              <div class="mode-tip" id="batchModeTip">精确编码：按原片码率双遍编码，画质优先。</div>
+
+              <div class="preserve-card compact">
+                <div class="preserve-head">
+                  <span class="preserve-title">
+                    <svg viewBox="0 0 24 24"><use href="#i-shield"></use></svg>
+                    统一参数
+                  </span>
+                  <span class="author-tag">作者 xieming</span>
+                </div>
+                <div class="preserve-inline">
+                  <span>原分辨率</span><span>原帧率</span><span>原片码率匹配</span><span>原音频参数</span>
+                </div>
+              </div>
+
+              <div class="batch-rule-summary" id="batchRuleSummary">勾选一条规则后开始</div>
+
+              <button type="button" class="primary-btn batch-start-btn" id="startBatchBtn" disabled>
+                <svg viewBox="0 0 24 24"><use href="#i-scissors"></use></svg>
+                <span id="batchStartText">开始批量裁切</span>
+              </button>
+            </section>
+
+            <section class="panel tips-panel">
+              <div class="tip-row">
+                <span class="tip-index">01</span>
+                <div><strong>原片安全</strong><p>全部输出到指定文件夹，源文件不会被修改。</p></div>
+              </div>
+              <div class="tip-row">
+                <span class="tip-index">02</span>
+                <div><strong>参数保持</strong><p>每一段视频单独读取原片参数，并以相同码率目标编码。</p></div>
+              </div>
+              <div class="tip-row">
+                <span class="tip-index">03</span>
+                <div><strong>可随时停止</strong><p>停止后已完成的任务会保留，当前文件会自动取消。</p></div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+
+      <section class="page" id="pageMerge">
+        <div class="merge-workspace">
+          <section class="panel batch-files-panel merge-files-panel">
+            <div class="batch-head">
+              <div>
+                <span class="eyebrow">VIDEO MERGE</span>
+                <h1>视频合并</h1>
+                <p>按列表从上到下依次拼接；使用右侧箭头按钮手动调整顺序</p>
+              </div>
+              <div class="batch-toolbar">
+                <button type="button" class="ghost-btn" id="addMergeFilesBtn">
+                  <svg viewBox="0 0 24 24"><use href="#i-file-plus"></use></svg>
+                  <span>添加文件</span>
+                </button>
+                <button type="button" class="ghost-btn" id="addMergeFolderBtn">
+                  <svg viewBox="0 0 24 24"><use href="#i-folder-plus"></use></svg>
+                  <span>添加文件夹</span>
+                </button>
+                <button type="button" class="icon-btn" id="clearMergeBtn" title="清空列表" disabled>
+                  <svg viewBox="0 0 24 24"><use href="#i-trash"></use></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="batch-meta-row">
+              <div><strong id="mergeCount">0</strong> 个视频</div>
+              <span class="meta-sep"></span>
+              <div>合并总时长 <strong id="mergeTotalDuration">00:00</strong></div>
+              <span class="meta-sep"></span>
+              <div class="batch-ready-count" id="mergeReadyText">等待添加素材</div>
+            </div>
+
+            <div class="batch-table merge-table">
+              <div class="batch-table-head merge-table-head">
+                <div>顺序</div>
+                <div>文件</div>
+                <div>时长</div>
+                <div>大小</div>
+                <div>状态</div>
+                <div>操作</div>
+              </div>
+              <div class="batch-list" id="mergeList">
+                <div class="batch-empty" id="mergeEmpty">
+                  <div class="empty-art small">
+                    <svg viewBox="0 0 24 24"><use href="#i-merge"></use></svg>
+                  </div>
+                  <h2>按你希望的顺序放入视频</h2>
+                  <p>合并会严格按照列表从上到下的时间顺序执行，导入后仍可上移、下移调整</p>
+                  <div class="batch-empty-actions">
+                    <button type="button" class="primary-btn" id="mergeEmptyFilesBtn">
+                      <svg viewBox="0 0 24 24"><use href="#i-file-plus"></use></svg>
+                      添加文件
+                    </button>
+                    <button type="button" class="ghost-btn" id="mergeEmptyFolderBtn">
+                      <svg viewBox="0 0 24 24"><use href="#i-folder-plus"></use></svg>
+                      添加文件夹
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="batch-footer">
+              <div class="batch-progress-area">
+                <div class="progress-meta">
+                  <span id="mergeStatusText">尚未开始</span>
+                  <span id="mergeProgressPct"></span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="mergeProgressBar"></div></div>
+              </div>
+              <button type="button" class="danger-outline-btn is-hidden" id="cancelMergeBtn">停止任务</button>
+              <button type="button" class="ghost-btn is-hidden" id="openMergeOutputBtn">
+                <svg viewBox="0 0 24 24"><use href="#i-folder"></use></svg>
+                打开输出位置
+              </button>
+            </div>
+          </section>
+
+          <aside class="batch-side merge-side">
+            <section class="panel merge-settings-panel">
+              <div class="panel-head">
+                <div>
+                  <span class="eyebrow">MERGE SETUP</span>
+                  <h2>合并设置</h2>
+                </div>
+                <span class="panel-badge">顺序拼接</span>
+              </div>
+
+              <div class="merge-order-note">
+                <svg viewBox="0 0 24 24"><use href="#i-arrow-down"></use></svg>
+                <span>列表第 1 项 → 最后 1 项，按顺序输出为一个完整视频</span>
+              </div>
+
+              <label class="section-label" for="mergeOutputPath">输出文件</label>
+              <div class="path-field">
+                <input type="text" id="mergeOutputPath" readonly value="添加视频后自动生成" disabled>
+                <button type="button" id="changeMergeOutputBtn" disabled>更改</button>
+              </div>
+
+              <label class="section-label mode-label">导出方式</label>
+              <div class="mode-tabs batch-mode-tabs" id="mergeModeTabs">
+                <button type="button" class="mode-tab" data-mode="cpu">
+                  <strong>精确编码</strong>
+                  <small>CPU · 双遍</small>
+                </button>
+                <button type="button" class="mode-tab" data-mode="gpu" disabled>
+                  <strong>GPU 加速</strong>
+                  <small class="gpu-mode-hint">检测中…</small>
+                </button>
+                <button type="button" class="mode-tab" data-mode="copy">
+                  <strong>仅合并</strong>
+                  <small>无重编码</small>
+                </button>
+              </div>
+              <div class="mode-tip" id="mergeModeTip">精确编码：统一为首段参数后合并。</div>
+
+              <div class="preserve-card compact">
+                <div class="preserve-head">
+                  <span class="preserve-title">
+                    <svg viewBox="0 0 24 24"><use href="#i-shield"></use></svg>
+                    输出参数
+                  </span>
+                  <span class="author-tag">作者 xieming</span>
+                </div>
+                <div class="merge-ref-grid">
+                  <div><span>画面</span><strong id="mergeRefVideo">—</strong></div>
+                  <div><span>帧率</span><strong id="mergeRefFps">—</strong></div>
+                  <div><span>音频</span><strong id="mergeRefAudio">—</strong></div>
+                  <div><span>基准</span><strong id="mergeRefBasis">首段参数</strong></div>
+                </div>
+              </div>
+
+              <div class="merge-hint" id="mergeHint">添加至少两个视频后即可合并。</div>
+
+              <button type="button" class="primary-btn batch-start-btn" id="mergeBtn" disabled>
+                <svg viewBox="0 0 24 24"><use href="#i-merge"></use></svg>
+                <span id="mergeBtnText">开始合并</span>
+              </button>
+
+            </section>
+
+            <section class="panel tips-panel">
+              <div class="tip-row">
+                <span class="tip-index">01</span>
+                <div><strong>顺序即结果</strong><p>按列表顺序拼接，上移/下移可随时调整。</p></div>
+              </div>
+              <div class="tip-row">
+                <span class="tip-index">02</span>
+                <div><strong>统一参数</strong><p>精确编码和 GPU 模式以首个视频为画面基准，其余自动缩放补边。</p></div>
+              </div>
+              <div class="tip-row">
+                <span class="tip-index">03</span>
+                <div><strong>纯流复制</strong><p>不调用编码器；±5% 内的差异会尝试直接无损拼接。</p></div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="drop-overlay is-hidden" id="dropOverlay">
+    <div class="drop-panel">
+      <div class="drop-panel-icon">
+        <svg viewBox="0 0 24 24"><use href="#i-file-plus"></use></svg>
+      </div>
+      <h2>松开鼠标导入视频</h2>
+      <p id="dropHint">支持单个或多个视频文件，也可以拖入整个文件夹</p>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <div class="modal-root" id="modalRoot"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
